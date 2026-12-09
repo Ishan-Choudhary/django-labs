@@ -11,13 +11,7 @@
 
 
 ## Task 
-> Build: Two middlewares. A adds an X-Request-ID header to every response 
->
-> and prints how long the request took. B returns HTTP 400 if an X-Client 
->
-> header is missing. 
->
-> Add both to MIDDLEWARE, test with curl, then swap their order.
+> Build: Two middlewares. A adds an X-Request-ID header to every response and prints how long the request took. B returns HTTP 400 if an X-Client header is missing. Add both to MIDDLEWARE, test with curl, then swap their order.
 
 
 ## Results
