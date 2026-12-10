@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./Transact/
+    ports:
+      - "8000:8000"
+    develop:
+      watch:
+        - action: sync
+          path: ./Transact/
+          target: /code
+        - action: rebuild
+          path: ./Transact/requirements.txt
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  db:
+    image: postgres:19
+    
+    environment:
+      POSTGRES_USER: POSTGRES
+      POSTGRES_DB: exp_db
+      POSTGRES_PASSWORD: testing@1234!
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U POSTGRES -d exp_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
