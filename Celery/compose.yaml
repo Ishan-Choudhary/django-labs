@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: ./TaskQueuesTut/
+    ports:
+      - "8000:8000"
+    develop:
+      watch:
+        - action: sync
+          path: ./TaskQueuesTut/
+          target: /code
+        - action: rebuild
+          path: ./TaskQueuesTut/requirements.txt
+    depends_on:
+      redis:
+        condition: service_healthy
+  
+  worker:
+    build: ./TaskQueuesTut/
+    command: celery -A TaskQueuesTut worker -l info
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./TaskQueuesTut/
+          target: /code
+        - action: rebuild
+          path: ./TaskQueuesTut/requirements.txt
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
